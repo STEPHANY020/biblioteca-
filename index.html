@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Biblioteca de Stephany</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- =========================================
+         FONDO DECORATIVO
+    ========================================== -->
+
+  <div class="background-effects">
+
+    <div class="light light-one"></div>
+    <div class="light light-two"></div>
+    <div class="light light-three"></div>
+
+  </div>
+
+  <!-- =========================================
+         BARRA DE NAVEGACIÓN
+    ========================================== -->
+
+  <header class="navbar">
+
+    <div class="logo-area">
+
+      <div class="logo-book">
+        📖
+      </div>
+
+      <div>
+        <h1>Biblioteca</h1>
+        <span>de Stephany</span>
+      </div>
+
+    </div>
+
+    <nav>
+
+      <button class="nav-button active" data-page="homePage">
+        Inicio
+      </button>
+
+      <button class="nav-button" data-page="libraryPage">
+        Mis libros
+      </button>
+
+      <button class="nav-button" data-page="createPage">
+        Crear libro
+      </button>
+
+      <button class="nav-button" data-page="importPage">
+        Ingresar libro
+      </button>
+
+    </nav>
+
+    <div class="navbar-actions">
+
+      <button id="themeButton" class="round-button">
+        🌙
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- =========================================
+         CONTENEDOR PRINCIPAL
+    ========================================== -->
+
+  <main>
+
+    <!-- =====================================
+             PÁGINA INICIO
+        ====================================== -->
+
+    <section id="homePage" class="page active-page">
+
+      <div class="hero">
+
+        <div class="hero-content">
+
+          <span class="welcome-label">
+            ✦ TU ESPACIO LITERARIO PERSONAL ✦
+          </span>
+
+          <h2>
+            Donde tus
+            <span>historias</span>
+            cobran vida.
+          </h2>
+
+          <p>
+            Crea, organiza, importa y descubre
+            tus libros en una biblioteca diseñada
+            especialmente para ti.
+          </p>
+
+          <div class="hero-buttons">
+
+            <button class="primary-button" onclick="showPage('createPage')">
+
+              ✨ Crear mi libro
+
+            </button>
+
+            <button class="secondary-button" onclick="showPage('importPage')">
+
+              📥 Ingresar un libro
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="hero-book">
+
+          <div class="floating-book">
+
+            <div class="book-cover">
+
+              <span>MI</span>
+
+              <strong>
+                BIBLIOTECA
+              </strong>
+
+              <small>
+                STEPHANY
+              </small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ESTADÍSTICAS -->
+
+      <div class="statistics">
+
+        <div class="stat-card">
+
+          <span>📚</span>
+
+          <div>
+            <strong id="totalBooks">
+              0
+            </strong>
+
+            <small>
+              Libros
+            </small>
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <span>📖</span>
+
+          <div>
+            <strong id="totalChapters">
+              0
+            </strong>
+
+            <small>
+              Capítulos
+            </small>
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <span>✍️</span>
+
+          <div>
+            <strong id="totalWords">
+              0
+            </strong>
+
+            <small>
+              Palabras
+            </small>
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <span>✨</span>
+
+          <div>
+            <strong>
+              IA
+            </strong>
+
+            <small>
+              Asistente
+            </small>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ÚLTIMOS LIBROS -->
+
+      <div class="section-heading">
+
+        <div>
+
+          <span>
+            TU COLECCIÓN
+          </span>
+
+          <h3>
+            Libros recientes
+          </h3>
+
+        </div>
+
+        <button onclick="showPage('libraryPage')">
+
+          Ver todos →
+
+        </button>
+
+      </div>
+
+      <div id="recentBooks" class="books-grid">
+
+        <!-- LIBROS -->
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+             PÁGINA MIS LIBROS
+        ====================================== -->
+
+    <section id="libraryPage" class="page">
+
+      <div class="page-title">
+
+        <div>
+
+          <span>
+            MI COLECCIÓN
+          </span>
+
+          <h2>
+            Todos mis libros
+          </h2>
+
+          <p>
+            Explora y organiza tu biblioteca personal.
+          </p>
+
+        </div>
+
+        <button class="primary-button" onclick="showPage('createPage')">
+
+          ＋ Crear libro
+
+        </button>
+
+      </div>
+
+      <div class="library-tools">
+
+        <div class="search-box">
+
+          🔍
+
+          <input id="searchBooks" type="text" placeholder="Buscar un libro...">
+
+        </div>
+
+        <select id="filterGenre">
+
+          <option value="all">
+            Todos los géneros
+          </option>
+
+          <option value="novela">
+            Novela
+          </option>
+
+          <option value="romance">
+            Romance
+          </option>
+
+          <option value="misterio">
+            Misterio
+          </option>
+
+          <option value="fantasia">
+            Fantasía
+          </option>
+
+          <option value="drama">
+            Drama
+          </option>
+
+          <option value="otros">
+            Otros
+          </option>
+
+        </select>
+
+      </div>
+
+      <div id="allBooks" class="books-grid">
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+             PÁGINA CREAR LIBRO
+        ====================================== -->
+
+    <section id="createPage" class="page">
+
+      <div class="page-title">
+
+        <div>
+
+          <span>
+            NUEVA HISTORIA
+          </span>
+
+          <h2>
+            Crear mi libro
+          </h2>
+
+          <p>
+            Empieza a construir tu propia historia.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="create-layout">
+
+        <!-- PORTADA -->
+
+        <div class="cover-editor">
+
+          <div id="coverPreview" class="cover-preview">
+
+            <span>
+              MI LIBRO
+            </span>
+
+            <strong id="previewTitle">
+              Tu título
+            </strong>
+
+            <small>
+              STEPHANY
+            </small>
+
+          </div>
+
+          <label class="upload-cover">
+
+            🖼️ Cambiar portada
+
+            <input type="file" id="coverInput" accept="image/*">
+
+          </label>
+
+        </div>
+
+        <!-- INFORMACIÓN -->
+
+        <div class="book-form">
+
+          <div class="form-group">
+
+            <label>
+              Título del libro
+            </label>
+
+            <input id="bookTitle" type="text" placeholder="Ejemplo: El comienzo de todo">
+
+          </div>
+
+          <div class="form-row">
+
+            <div class="form-group">
+
+              <label>
+                Autor
+              </label>
+
+              <input id="bookAuthor" type="text" value="Stephany">
+
+            </div>
+
+            <div class="form-group">
+
+              <label>
+                Género
+              </label>
+
+              <select id="bookGenre">
+
+                <option value="novela">
+                  Novela
+                </option>
+
+                <option value="romance">
+                  Romance
+                </option>
+
+                <option value="misterio">
+                  Misterio
+                </option>
+
+                <option value="fantasia">
+                  Fantasía
+                </option>
+
+                <option value="drama">
+                  Drama
+                </option>
+
+                <option value="otros">
+                  Otros
+                </option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+          <div class="form-group">
+
+            <label>
+              Sinopsis
+            </label>
+
+            <textarea id="bookDescription" placeholder="¿De qué trata tu libro? Escribe una breve descripción..."></textarea>
+
+          </div>
+
+          <div class="form-group">
+
+            <label>
+              Frase especial
+            </label>
+
+            <input id="bookQuote" type="text" placeholder="Una frase que represente tu historia">
+
+          </div>
+
+          <button id="createBookButton" class="primary-button large">
+
+            ✨ Crear mi libro
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+             PÁGINA IMPORTAR
+        ====================================== -->
+
+    <section id="importPage" class="page">
+
+      <div class="page-title">
+
+        <div>
+
+          <span>
+            IMPORTAR
+          </span>
+
+          <h2>
+            Ingresa un libro
+          </h2>
+
+          <p>
+            Añade un libro existente a tu biblioteca.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="import-container">
+
+        <div class="import-icon">
+          📚
+        </div>
+
+        <h3>
+          Importa tu libro
+        </h3>
+
+        <p>
+          Puedes ingresar archivos PDF, Word o TXT.
+          El libro quedará registrado en tu biblioteca.
+        </p>
+
+        <label class="drop-zone">
+
+          <div>
+
+            <span class="upload-icon">
+              ⬆
+            </span>
+
+            <strong>
+              Haz clic para seleccionar
+            </strong>
+
+            <small>
+              PDF · DOCX · TXT
+            </small>
+
+          </div>
+
+          <input type="file" id="bookFile" accept=".pdf,.doc,.docx,.txt">
+
+        </label>
+
+        <div id="importStatus" class="import-status">
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+             PÁGINA DETALLE DEL LIBRO
+        ====================================== -->
+
+    <section id="bookDetailPage" class="page">
+
+      <button class="back-button" onclick="showPage('libraryPage')">
+
+        ← Volver a mis libros
+
+      </button>
+
+      <div id="bookDetail" class="book-detail">
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+             PÁGINA EDITOR
+        ====================================== -->
+
+    <section id="editorPage" class="page">
+
+      <div class="editor-top">
+
+        <button class="back-button" onclick="showPage('bookDetailPage')">
+
+          ← Volver
+
+        </button>
+
+        <button id="saveChapter" class="primary-button">
+
+          💾 Guardar capítulo
+
+        </button>
+
+      </div>
+
+      <div class="editor-layout">
+
+        <aside class="chapter-sidebar">
+
+          <h3>
+            📖 Capítulos
+          </h3>
+
+          <button id="newChapter" class="new-chapter-button">
+
+            ＋ Nuevo capítulo
+
+          </button>
+
+          <div id="chapterList" class="chapter-list">
+
+          </div>
+
+        </aside>
+
+        <div class="writing-area">
+
+          <input id="chapterTitle" class="chapter-title" placeholder="Título del capítulo">
+
+          <div class="writing-toolbar">
+
+            <button onclick="insertText('**','**')">
+              <b>B</b>
+            </button>
+
+            <button onclick="insertText('*','*')">
+              <i>I</i>
+            </button>
+
+            <button onclick="insertText('> ','')">
+              ❝
+            </button>
+
+            <button onclick="insertText('\n---\n','')">
+              ―
+            </button>
+
+          </div>
+
+          <textarea id="chapterEditor" class="chapter-editor" placeholder="Escribe aquí tu historia..."></textarea>
+
+          <div class="writing-footer">
+
+            <span>
+              Palabras:
+              <strong id="editorWordCount">
+                0
+              </strong>
+            </span>
+
+            <span>
+              Guardado localmente
+            </span>
+
+          </div>
+
+        </div>
+
+        <!-- IA -->
+
+        <aside class="writing-ai">
+
+          <div class="ai-title">
+
+            <span>
+              ✨
+            </span>
+
+            <div>
+
+              <strong>
+                Asistente IA
+              </strong>
+
+              <small>
+                Tu compañera de escritura
+              </small>
+
+            </div>
+
+          </div>
+
+          <div class="ai-options">
+
+            <button onclick="bookAI('idea')">
+              💡 Dame ideas
+            </button>
+
+            <button onclick="bookAI('continue')">
+              ✍️ Continúa mi historia
+            </button>
+
+            <button onclick="bookAI('improve')">
+              ✨ Mejora mi texto
+            </button>
+
+            <button onclick="bookAI('summary')">
+              📝 Haz un resumen
+            </button>
+
+            <button onclick="bookAI('characters')">
+              👤 Analiza personajes
+            </button>
+
+          </div>
+
+          <div id="aiResponse" class="ai-response">
+
+            <span>
+              Selecciona una herramienta
+              para comenzar.
+            </span>
+
+          </div>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================
+         MODAL
+    ========================================== -->
+
+  <div id="modal" class="modal">
+
+    <div class="modal-content">
+
+      <button id="closeModal" class="close-modal">
+
+        ×
+
+      </button>
+
+      <div id="modalBody">
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =========================================
+         NOTIFICACIÓN
+    ========================================== -->
+
+  <div id="toast" class="toast">
+
+    ✓ Guardado correctamente
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

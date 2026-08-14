@@ -1,0 +1,3022 @@
+/* =========================================================
+   BIBLIOTECA DE STEPHANY
+   STYLE.CSS
+========================================================= */
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+
+    --bg: #0b0a0f;
+    --bg-secondary: #121018;
+    --surface: rgba(25, 22, 32, 0.88);
+    --surface-light: rgba(255, 255, 255, 0.055);
+
+    --gold: #d8b46a;
+    --gold-light: #f1d48b;
+
+    --purple: #8d6bd1;
+    --purple-light: #bda7f3;
+
+    --white: #f8f5ee;
+    --text: #e9e5dc;
+    --muted: #9d99a3;
+
+    --border: rgba(255, 255, 255, 0.09);
+
+    --danger: #e36b6b;
+
+    --shadow:
+        0 25px 80px rgba(0, 0, 0, 0.45);
+
+    --radius: 18px;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% -20%,
+            #30223d 0%,
+            #110e17 35%,
+            #08070b 75%
+        );
+
+    color: var(--text);
+
+    font-family:
+        "Inter",
+        Arial,
+        sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   SELECCIÓN
+========================================================= */
+
+::selection {
+
+    background: rgba(216, 180, 106, 0.35);
+
+    color: white;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+
+    width: 8px;
+}
+
+
+::-webkit-scrollbar-track {
+
+    background: #0b0a0f;
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background: #40374d;
+
+    border-radius: 20px;
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: var(--gold);
+}
+
+
+/* =========================================================
+   FONDO DECORATIVO
+========================================================= */
+
+.background-effects {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: -1;
+}
+
+
+.light {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    opacity: 0.18;
+
+    animation:
+        floatingLight 12s ease-in-out infinite alternate;
+}
+
+
+.light-one {
+
+    width: 450px;
+
+    height: 450px;
+
+    background: #7049a8;
+
+    top: -180px;
+
+    left: 10%;
+}
+
+
+.light-two {
+
+    width: 400px;
+
+    height: 400px;
+
+    background: #9c7333;
+
+    right: -160px;
+
+    top: 30%;
+
+    animation-delay: 3s;
+}
+
+
+.light-three {
+
+    width: 300px;
+
+    height: 300px;
+
+    background: #493b83;
+
+    bottom: -100px;
+
+    left: 35%;
+
+    animation-delay: 5s;
+}
+
+
+@keyframes floatingLight {
+
+    from {
+
+        transform:
+            translate3d(0, 0, 0)
+            scale(1);
+
+    }
+
+    to {
+
+        transform:
+            translate3d(35px, -25px, 0)
+            scale(1.1);
+
+    }
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+
+    height: 78px;
+
+    padding:
+        0 6%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 50;
+
+    background:
+        rgba(8, 7, 11, 0.78);
+
+    backdrop-filter:
+        blur(18px);
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.logo-area {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.logo-book {
+
+    width: 43px;
+
+    height: 43px;
+
+    border-radius: 13px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 21px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #d6b86d,
+            #8d672a
+        );
+
+    box-shadow:
+        0 8px 30px
+        rgba(216, 180, 106, 0.2);
+}
+
+
+.logo-area h1 {
+
+    font-family: "Cinzel", serif;
+
+    font-size: 17px;
+
+    color: var(--white);
+
+    letter-spacing: 0.5px;
+}
+
+
+.logo-area span {
+
+    display: block;
+
+    color: var(--gold);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+nav {
+
+    display: flex;
+
+    gap: 5px;
+
+    align-items: center;
+}
+
+
+.nav-button {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    padding:
+        9px 15px;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    transition:
+        background 0.25s,
+        color 0.25s,
+        transform 0.25s;
+}
+
+
+.nav-button:hover {
+
+    color: var(--white);
+
+    background:
+        rgba(255, 255, 255, 0.05);
+}
+
+
+.nav-button.active {
+
+    color: var(--gold-light);
+
+    background:
+        rgba(216, 180, 106, 0.09);
+}
+
+
+.navbar-actions {
+
+    display: flex;
+
+    gap: 8px;
+}
+
+
+.round-button {
+
+    width: 38px;
+
+    height: 38px;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        rgba(255, 255, 255, 0.04);
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    color: white;
+
+    transition: 0.25s;
+}
+
+
+.round-button:hover {
+
+    border-color: var(--gold);
+
+    transform: rotate(15deg);
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+main {
+
+    width: min(1380px, 92%);
+
+    margin:
+        0 auto;
+
+    padding-bottom: 80px;
+}
+
+
+/* =========================================================
+   PÁGINAS
+========================================================= */
+
+.page {
+
+    display: none;
+
+    min-height:
+        calc(100vh - 78px);
+
+    padding:
+        50px 0;
+}
+
+
+.page.active-page {
+
+    display: block;
+
+    animation:
+        pageAppear 0.45s ease;
+}
+
+
+@keyframes pageAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+
+    min-height:
+        500px;
+
+    display: grid;
+
+    grid-template-columns:
+        1.15fr
+        0.85fr;
+
+    align-items: center;
+
+    gap: 60px;
+
+    padding:
+        50px 6% 35px;
+}
+
+
+.hero-content {
+
+    max-width: 680px;
+}
+
+
+.welcome-label {
+
+    color: var(--gold);
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    font-weight: 600;
+}
+
+
+.hero h2 {
+
+    font-family:
+        "Cinzel",
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(42px, 6vw, 78px);
+
+    line-height: 1.05;
+
+    margin:
+        22px 0;
+
+    color: var(--white);
+
+    font-weight: 600;
+}
+
+
+.hero h2 span {
+
+    color: var(--gold-light);
+
+    display: block;
+
+    text-shadow:
+        0 0 35px
+        rgba(216, 180, 106, 0.16);
+}
+
+
+.hero p {
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    max-width: 570px;
+}
+
+
+/* =========================================================
+   HERO BUTTONS
+========================================================= */
+
+.hero-buttons {
+
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+
+.primary-button {
+
+    border: none;
+
+    border-radius: 11px;
+
+    padding:
+        12px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d9b96d,
+            #9e762f
+        );
+
+    color: #18130a;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px
+        rgba(216, 180, 106, 0.15);
+
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s;
+}
+
+
+.primary-button:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 14px 35px
+        rgba(216, 180, 106, 0.23);
+}
+
+
+.primary-button.large {
+
+    width: 100%;
+
+    padding: 15px;
+}
+
+
+.secondary-button {
+
+    border:
+        1px solid var(--border);
+
+    background:
+        rgba(255, 255, 255, 0.04);
+
+    color: var(--text);
+
+    border-radius: 11px;
+
+    padding:
+        12px 20px;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+
+.secondary-button:hover {
+
+    border-color:
+        rgba(216, 180, 106, 0.4);
+
+    background:
+        rgba(216, 180, 106, 0.06);
+}
+
+
+/* =========================================================
+   HERO BOOK
+========================================================= */
+
+.hero-book {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 430px;
+
+    perspective: 1000px;
+}
+
+
+.floating-book {
+
+    width: 245px;
+
+    height: 350px;
+
+    position: relative;
+
+    transform:
+        rotateY(-13deg)
+        rotateX(4deg);
+
+    animation:
+        floatingBook 5s ease-in-out infinite;
+
+    filter:
+        drop-shadow(
+            30px 35px 30px
+            rgba(0, 0, 0, 0.55)
+        );
+}
+
+
+.floating-book::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -17px;
+
+    top: 8px;
+
+    width: 20px;
+
+    height: calc(100% - 16px);
+
+    border-radius:
+        6px 0 0 6px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4a341a,
+            #b68b3d
+        );
+}
+
+
+.book-cover {
+
+    width: 100%;
+
+    height: 100%;
+
+    border-radius:
+        4px 12px 12px 4px;
+
+    background:
+        radial-gradient(
+            circle at 70% 20%,
+            rgba(255,255,255,0.13),
+            transparent 25%
+        ),
+        linear-gradient(
+            145deg,
+            #281c36,
+            #120e1d 70%
+        );
+
+    border:
+        1px solid
+        rgba(216, 180, 106, 0.5);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 30px;
+
+    text-align: center;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.book-cover::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 13px;
+
+    border:
+        1px solid
+        rgba(216, 180, 106, 0.35);
+
+    border-radius: 4px;
+}
+
+
+.book-cover span {
+
+    color: var(--gold);
+
+    font-family: "Cinzel", serif;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    z-index: 1;
+}
+
+
+.book-cover strong {
+
+    color: var(--white);
+
+    font-family: "Cinzel", serif;
+
+    font-size: 26px;
+
+    line-height: 1.2;
+
+    margin: 18px 0;
+
+    z-index: 1;
+}
+
+
+.book-cover small {
+
+    color: var(--gold-light);
+
+    letter-spacing: 3px;
+
+    font-size: 9px;
+
+    z-index: 1;
+}
+
+
+@keyframes floatingBook {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotateY(-13deg)
+            rotateX(4deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-18px)
+            rotateY(-9deg)
+            rotateX(5deg);
+
+    }
+}
+
+
+/* =========================================================
+   ESTADÍSTICAS
+========================================================= */
+
+.statistics {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin:
+        10px 0 55px;
+}
+
+
+.stat-card {
+
+    border:
+        1px solid var(--border);
+
+    background:
+        rgba(255, 255, 255, 0.035);
+
+    backdrop-filter:
+        blur(15px);
+
+    border-radius: 14px;
+
+    padding: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+}
+
+
+.stat-card > span {
+
+    width: 43px;
+
+    height: 43px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background:
+        rgba(216, 180, 106, 0.08);
+
+    font-size: 20px;
+}
+
+
+.stat-card strong {
+
+    display: block;
+
+    font-family: "Cinzel", serif;
+
+    color: var(--white);
+
+    font-size: 21px;
+}
+
+
+.stat-card small {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    margin-top: 2px;
+}
+
+
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+.section-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: end;
+
+    margin-bottom: 20px;
+}
+
+
+.section-heading span,
+.page-title > div > span {
+
+    color: var(--gold);
+
+    font-size: 9px;
+
+    letter-spacing: 2.5px;
+
+    font-weight: 700;
+}
+
+
+.section-heading h3 {
+
+    font-family: "Cinzel", serif;
+
+    font-size: 24px;
+
+    margin-top: 5px;
+}
+
+
+.section-heading button {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--gold);
+
+    cursor: pointer;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   BOOK GRID
+========================================================= */
+
+.books-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(210px, 1fr)
+        );
+
+    gap: 25px;
+}
+
+
+/* =========================================================
+   BOOK CARD
+========================================================= */
+
+.book-card {
+
+    position: relative;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        rgba(255,255,255,0.035);
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.35s,
+        border-color 0.35s,
+        box-shadow 0.35s;
+}
+
+
+.book-card:hover {
+
+    transform:
+        translateY(-8px);
+
+    border-color:
+        rgba(216, 180, 106, 0.4);
+
+    box-shadow:
+        0 25px 55px
+        rgba(0, 0, 0, 0.35);
+}
+
+
+.card-cover {
+
+    height: 275px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #30233d,
+            #17121e
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 20px;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.card-cover::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 12px;
+
+    border:
+        1px solid
+        rgba(216, 180, 106, 0.25);
+
+    border-radius: 5px;
+}
+
+
+.card-cover img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    position: absolute;
+
+    inset: 0;
+}
+
+
+.card-cover-text {
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.card-cover-text strong {
+
+    display: block;
+
+    font-family:
+        "Cinzel",
+        serif;
+
+    font-size: 22px;
+
+    color: var(--white);
+
+    line-height: 1.25;
+}
+
+
+.card-cover-text small {
+
+    display: block;
+
+    color: var(--gold);
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+
+    margin-top: 15px;
+}
+
+
+.book-info {
+
+    padding: 15px;
+}
+
+
+.book-info h4 {
+
+    font-family:
+        "Cinzel",
+        serif;
+
+    font-size: 15px;
+
+    color: var(--white);
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.book-info p {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    margin-top: 5px;
+}
+
+
+.book-meta {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-top: 12px;
+}
+
+
+.genre {
+
+    color: var(--gold);
+
+    background:
+        rgba(216, 180, 106, 0.08);
+
+    border-radius: 20px;
+
+    padding:
+        5px 8px;
+
+    font-size: 9px;
+}
+
+
+.chapter-count {
+
+    color: var(--muted);
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-library {
+
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding: 80px 20px;
+
+    border:
+        1px dashed var(--border);
+
+    border-radius: 18px;
+}
+
+
+.empty-library .empty-icon {
+
+    font-size: 50px;
+
+    margin-bottom: 15px;
+}
+
+
+.empty-library h3 {
+
+    font-family: "Cinzel", serif;
+
+    margin-bottom: 8px;
+}
+
+
+.empty-library p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   PAGE TITLE
+========================================================= */
+
+.page-title {
+
+    display: flex;
+
+    align-items: end;
+
+    justify-content: space-between;
+
+    margin-bottom: 35px;
+}
+
+
+.page-title h2 {
+
+    font-family:
+        "Cinzel",
+        serif;
+
+    font-size: 35px;
+
+    margin-top: 8px;
+
+    color: var(--white);
+}
+
+
+.page-title p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-top: 7px;
+}
+
+
+/* =========================================================
+   LIBRARY TOOLS
+========================================================= */
+
+.library-tools {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+
+.search-box {
+
+    flex: 1;
+
+    max-width: 450px;
+
+    height: 43px;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        rgba(255,255,255,0.035);
+
+    border-radius: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding:
+        0 13px;
+
+    color: var(--muted);
+}
+
+
+.search-box input {
+
+    width: 100%;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: var(--white);
+
+    font-family: inherit;
+
+    font-size: 11px;
+}
+
+
+.library-tools select,
+.book-form select {
+
+    height: 43px;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        #17141d;
+
+    color: var(--text);
+
+    border-radius: 10px;
+
+    padding:
+        0 12px;
+
+    outline: none;
+
+    font-family: inherit;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   CREATE LAYOUT
+========================================================= */
+
+.create-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        330px
+        1fr;
+
+    gap: 55px;
+
+    max-width: 1050px;
+
+    margin: 0 auto;
+}
+
+
+.cover-editor {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+
+.cover-preview {
+
+    width: 270px;
+
+    height: 380px;
+
+    border-radius:
+        5px 14px 14px 5px;
+
+    background:
+        radial-gradient(
+            circle at 70% 20%,
+            rgba(255,255,255,0.12),
+            transparent 25%
+        ),
+        linear-gradient(
+            145deg,
+            #30213e,
+            #130e1b
+        );
+
+    border:
+        1px solid
+        rgba(216,180,106,0.4);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 35px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow:
+        20px 30px 50px
+        rgba(0,0,0,0.35);
+}
+
+
+.cover-preview::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 14px;
+
+    border:
+        1px solid
+        rgba(216,180,106,0.3);
+
+    border-radius: 4px;
+}
+
+
+.cover-preview span,
+.cover-preview strong,
+.cover-preview small {
+
+    position: relative;
+
+    z-index: 1;
+}
+
+
+.cover-preview span {
+
+    font-size: 10px;
+
+    color: var(--gold);
+
+    letter-spacing: 3px;
+}
+
+
+.cover-preview strong {
+
+    font-family:
+        "Cinzel",
+        serif;
+
+    font-size: 25px;
+
+    line-height: 1.3;
+
+    margin:
+        15px 0;
+
+    color: var(--white);
+}
+
+
+.cover-preview small {
+
+    color: var(--gold-light);
+
+    font-size: 8px;
+
+    letter-spacing: 3px;
+}
+
+
+.cover-preview.has-image {
+
+    background-size: cover;
+
+    background-position: center;
+}
+
+
+.upload-cover {
+
+    margin-top: 15px;
+
+    border:
+        1px solid var(--border);
+
+    padding:
+        10px 14px;
+
+    border-radius: 9px;
+
+    color: var(--gold);
+
+    cursor: pointer;
+
+    font-size: 10px;
+}
+
+
+.upload-cover input {
+
+    display: none;
+}
+
+
+/* =========================================================
+   FORMULARIO
+========================================================= */
+
+.book-form {
+
+    padding-top: 10px;
+}
+
+
+.form-group {
+
+    margin-bottom: 20px;
+}
+
+
+.form-row {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 15px;
+}
+
+
+.form-group label {
+
+    display: block;
+
+    color: var(--text);
+
+    font-size: 11px;
+
+    margin-bottom: 8px;
+
+    font-weight: 600;
+}
+
+
+.form-group input,
+.form-group textarea {
+
+    width: 100%;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        rgba(255,255,255,0.035);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    color: var(--white);
+
+    font-family: inherit;
+
+    padding:
+        13px;
+
+    font-size: 12px;
+
+    transition:
+        border-color 0.25s,
+        background 0.25s;
+}
+
+
+.form-group input {
+
+    height: 45px;
+}
+
+
+.form-group textarea {
+
+    height: 140px;
+
+    resize: vertical;
+
+    line-height: 1.6;
+}
+
+
+.form-group input:focus,
+.form-group textarea:focus {
+
+    border-color:
+        rgba(216,180,106,0.55);
+
+    background:
+        rgba(216,180,106,0.035);
+}
+
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+
+    color: #686570;
+}
+
+
+/* =========================================================
+   IMPORTAR LIBRO
+========================================================= */
+
+.import-container {
+
+    max-width: 650px;
+
+    margin:
+        50px auto;
+
+    text-align: center;
+
+    padding:
+        55px 45px;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        rgba(255,255,255,0.035);
+
+    border-radius: 22px;
+
+    box-shadow:
+        var(--shadow);
+}
+
+
+.import-icon {
+
+    font-size: 55px;
+
+    margin-bottom: 18px;
+}
+
+
+.import-container h3 {
+
+    font-family: "Cinzel", serif;
+
+    font-size: 25px;
+
+    margin-bottom: 10px;
+}
+
+
+.import-container > p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    max-width: 450px;
+
+    margin:
+        0 auto 25px;
+}
+
+
+.drop-zone {
+
+    display: block;
+
+    border:
+        1px dashed
+        rgba(216,180,106,0.45);
+
+    background:
+        rgba(216,180,106,0.035);
+
+    border-radius: 14px;
+
+    padding: 35px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.drop-zone:hover {
+
+    background:
+        rgba(216,180,106,0.07);
+
+    border-color:
+        var(--gold);
+}
+
+
+.drop-zone input {
+
+    display: none;
+}
+
+
+.upload-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(216,180,106,0.12);
+
+    color: var(--gold);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin:
+        0 auto 13px;
+
+    font-size: 20px;
+}
+
+
+.drop-zone strong {
+
+    display: block;
+
+    color: var(--white);
+
+    font-size: 12px;
+}
+
+
+.drop-zone small {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 9px;
+
+    margin-top: 6px;
+}
+
+
+.import-status {
+
+    margin-top: 20px;
+
+    color: var(--gold);
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   DETALLE DEL LIBRO
+========================================================= */
+
+.back-button {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--gold);
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    margin-bottom: 25px;
+}
+
+
+.book-detail {
+
+    display: grid;
+
+    grid-template-columns:
+        290px
+        1fr;
+
+    gap: 55px;
+
+    max-width: 1050px;
+
+    margin: 0 auto;
+}
+
+
+.detail-cover {
+
+    width: 290px;
+
+    height: 410px;
+
+    border-radius:
+        5px 14px 14px 5px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #30213e,
+            #130e1b
+        );
+
+    border:
+        1px solid
+        rgba(216,180,106,0.4);
+
+    box-shadow:
+        20px 30px 60px
+        rgba(0,0,0,0.4);
+}
+
+
+.detail-cover img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+.detail-information {
+
+    padding-top: 10px;
+}
+
+
+.detail-information .detail-label {
+
+    color: var(--gold);
+
+    font-size: 9px;
+
+    letter-spacing: 2.5px;
+
+    font-weight: bold;
+}
+
+
+.detail-information h2 {
+
+    font-family: "Cinzel", serif;
+
+    color: var(--white);
+
+    font-size: 42px;
+
+    line-height: 1.15;
+
+    margin:
+        12px 0;
+}
+
+
+.detail-author {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-bottom: 25px;
+}
+
+
+.detail-description {
+
+    color: #bbb7c0;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    max-width: 650px;
+}
+
+
+.quote-box {
+
+    margin:
+        25px 0;
+
+    padding:
+        18px 20px;
+
+    border-left:
+        2px solid var(--gold);
+
+    background:
+        rgba(216,180,106,0.045);
+
+    color: var(--gold-light);
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-style: italic;
+
+    font-size: 14px;
+}
+
+
+.detail-stats {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin:
+        25px 0;
+}
+
+
+.detail-stat {
+
+    padding:
+        11px 15px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 9px;
+
+    background:
+        rgba(255,255,255,0.03);
+}
+
+
+.detail-stat strong {
+
+    display: block;
+
+    color: var(--white);
+
+    font-size: 14px;
+}
+
+
+.detail-stat span {
+
+    color: var(--muted);
+
+    font-size: 9px;
+}
+
+
+.detail-actions {
+
+    display: flex;
+
+    gap: 10px;
+}
+
+
+/* =========================================================
+   EDITOR
+========================================================= */
+
+.editor-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+
+.editor-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        210px
+        1fr
+        280px;
+
+    min-height:
+        calc(100vh - 180px);
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    background:
+        rgba(255,255,255,0.025);
+}
+
+
+.chapter-sidebar {
+
+    border-right:
+        1px solid var(--border);
+
+    padding: 18px;
+
+    background:
+        rgba(0,0,0,0.13);
+}
+
+
+.chapter-sidebar h3 {
+
+    font-family:
+        "Cinzel",
+        serif;
+
+    font-size: 14px;
+
+    margin-bottom: 15px;
+}
+
+
+.new-chapter-button {
+
+    width: 100%;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        rgba(216,180,106,0.06);
+
+    color: var(--gold);
+
+    padding: 9px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 10px;
+
+    margin-bottom: 15px;
+}
+
+
+.chapter-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+
+.chapter-item {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    text-align: left;
+
+    padding: 9px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 10px;
+}
+
+
+.chapter-item:hover {
+
+    background:
+        rgba(255,255,255,0.04);
+
+    color: white;
+}
+
+
+.chapter-item.active {
+
+    background:
+        rgba(216,180,106,0.09);
+
+    color: var(--gold);
+}
+
+
+/* =========================================================
+   WRITING AREA
+========================================================= */
+
+.writing-area {
+
+    display: flex;
+
+    flex-direction: column;
+
+    background:
+        rgba(255,255,255,0.018);
+}
+
+
+.chapter-title {
+
+    width: 100%;
+
+    border: none;
+
+    border-bottom:
+        1px solid var(--border);
+
+    outline: none;
+
+    background: transparent;
+
+    color: var(--white);
+
+    font-family:
+        "Cinzel",
+        serif;
+
+    font-size: 25px;
+
+    padding:
+        25px 35px;
+}
+
+
+.writing-toolbar {
+
+    display: flex;
+
+    gap: 5px;
+
+    padding:
+        8px 35px;
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.writing-toolbar button {
+
+    width: 30px;
+
+    height: 29px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    cursor: pointer;
+}
+
+
+.writing-toolbar button:hover {
+
+    background:
+        rgba(216,180,106,0.08);
+
+    color: var(--gold);
+}
+
+
+.chapter-editor {
+
+    flex: 1;
+
+    width: 100%;
+
+    min-height: 450px;
+
+    resize: none;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #d8d4cc;
+
+    padding:
+        30px 35px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 17px;
+
+    line-height: 1.9;
+}
+
+
+.chapter-editor::placeholder {
+
+    color: #55515d;
+}
+
+
+.writing-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    border-top:
+        1px solid var(--border);
+
+    padding:
+        9px 35px;
+
+    color: var(--muted);
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   IA
+========================================================= */
+
+.writing-ai {
+
+    border-left:
+        1px solid var(--border);
+
+    padding: 18px;
+
+    background:
+        rgba(125,92,170,0.045);
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.ai-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding-bottom: 15px;
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.ai-title > span {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8e65d1,
+            #c18bcd
+        );
+
+    font-size: 17px;
+}
+
+
+.ai-title strong {
+
+    display: block;
+
+    font-size: 12px;
+}
+
+
+.ai-title small {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 8px;
+
+    margin-top: 3px;
+}
+
+
+.ai-options {
+
+    display: grid;
+
+    gap: 6px;
+
+    margin:
+        15px 0;
+}
+
+
+.ai-options button {
+
+    border:
+        1px solid var(--border);
+
+    background:
+        rgba(255,255,255,0.035);
+
+    color: var(--text);
+
+    padding: 10px;
+
+    border-radius: 8px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 9px;
+
+    transition: 0.2s;
+}
+
+
+.ai-options button:hover {
+
+    border-color:
+        rgba(216,180,106,0.4);
+
+    color: var(--gold);
+}
+
+
+.ai-response {
+
+    flex: 1;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 10px;
+
+    padding: 13px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    line-height: 1.7;
+
+    overflow-y: auto;
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0,0,0,0.7);
+
+    backdrop-filter:
+        blur(7px);
+
+    z-index: 100;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+}
+
+
+.modal.show {
+
+    display: flex;
+}
+
+
+.modal-content {
+
+    width: min(500px, 100%);
+
+    background:
+        #17141d;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 30px;
+
+    position: relative;
+
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,0.6);
+}
+
+
+.close-modal {
+
+    position: absolute;
+
+    right: 15px;
+
+    top: 12px;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    padding:
+        12px 18px;
+
+    border:
+        1px solid
+        rgba(216,180,106,0.25);
+
+    background:
+        #1d1924;
+
+    color: var(--gold-light);
+
+    border-radius: 9px;
+
+    font-size: 10px;
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,0.35);
+
+    opacity: 0;
+
+    transform:
+        translateY(15px);
+
+    pointer-events: none;
+
+    transition: 0.3s;
+
+    z-index: 200;
+}
+
+
+.toast.show {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================================================
+   MODO CLARO
+========================================================= */
+
+body.light-mode {
+
+    --bg: #f4efe5;
+
+    --bg-secondary: #eee7da;
+
+    --surface: rgba(255,255,255,0.9);
+
+    --white: #29221a;
+
+    --text: #40372c;
+
+    --muted: #777064;
+
+    --border: rgba(75,59,37,0.12);
+
+    background:
+        radial-gradient(
+            circle at 50% -20%,
+            #fff9ed,
+            #e8dece
+        );
+}
+
+
+body.light-mode .navbar {
+
+    background:
+        rgba(250,246,238,0.85);
+}
+
+
+body.light-mode .nav-button {
+
+    color: #70695f;
+}
+
+
+body.light-mode .nav-button.active {
+
+    color: #876b32;
+
+    background:
+        rgba(216,180,106,0.13);
+}
+
+
+body.light-mode .book-card,
+body.light-mode .stat-card,
+body.light-mode .import-container {
+
+    background:
+        rgba(255,255,255,0.55);
+}
+
+
+body.light-mode .search-box,
+body.light-mode .form-group input,
+body.light-mode .form-group textarea {
+
+    color: #332c24;
+
+    background:
+        rgba(255,255,255,0.5);
+}
+
+
+body.light-mode .library-tools select {
+
+    color: #332c24;
+
+    background: white;
+}
+
+
+body.light-mode .chapter-editor {
+
+    color: #40372c;
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    .navbar {
+
+        padding:
+            0 3%;
+    }
+
+
+    nav {
+
+        gap: 0;
+    }
+
+
+    .nav-button {
+
+        padding:
+            8px 9px;
+
+        font-size: 10px;
+    }
+
+
+    .hero {
+
+        grid-template-columns:
+            1fr 0.7fr;
+
+        gap: 20px;
+    }
+
+
+    .editor-layout {
+
+        grid-template-columns:
+            180px
+            1fr;
+    }
+
+
+    .writing-ai {
+
+        display: none;
+    }
+
+
+    .create-layout {
+
+        grid-template-columns:
+            280px 1fr;
+
+        gap: 30px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MÓVIL
+========================================================= */
+
+@media (max-width: 750px) {
+
+    .navbar {
+
+        height: auto;
+
+        min-height: 70px;
+
+        flex-wrap: wrap;
+
+        padding:
+            12px 18px;
+
+        gap: 10px;
+    }
+
+
+    nav {
+
+        order: 3;
+
+        width: 100%;
+
+        overflow-x: auto;
+
+        padding-bottom: 2px;
+    }
+
+
+    .nav-button {
+
+        white-space: nowrap;
+    }
+
+
+    main {
+
+        width: 92%;
+    }
+
+
+    .page {
+
+        padding:
+            35px 0;
+    }
+
+
+    .hero {
+
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+        padding:
+            30px 0;
+    }
+
+
+    .hero-content {
+
+        margin: 0 auto;
+    }
+
+
+    .hero p {
+
+        margin: 0 auto;
+    }
+
+
+    .hero-buttons {
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+    }
+
+
+    .hero-book {
+
+        min-height: 350px;
+    }
+
+
+    .statistics {
+
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+
+    .page-title {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+
+    .library-tools {
+
+        flex-direction: column;
+    }
+
+
+    .search-box {
+
+        max-width: none;
+    }
+
+
+    .create-layout {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .cover-editor {
+
+        margin-bottom: 20px;
+    }
+
+
+    .book-detail {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+
+    .detail-cover {
+
+        margin: 0 auto;
+
+        width: 250px;
+
+        height: 350px;
+    }
+
+
+    .detail-information h2 {
+
+        font-size: 31px;
+    }
+
+
+    .editor-layout {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .chapter-sidebar {
+
+        border-right: none;
+
+        border-bottom:
+            1px solid var(--border);
+    }
+
+
+    .chapter-list {
+
+        flex-direction: row;
+
+        overflow-x: auto;
+    }
+
+
+    .chapter-item {
+
+        white-space: nowrap;
+    }
+
+
+    .writing-area {
+
+        min-height: 600px;
+    }
+
+
+    .form-row {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — TELÉFONO PEQUEÑO
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .logo-area h1 {
+
+        font-size: 14px;
+    }
+
+
+    .logo-area span {
+
+        font-size: 8px;
+    }
+
+
+    .hero h2 {
+
+        font-size: 38px;
+    }
+
+
+    .statistics {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .books-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 12px;
+    }
+
+
+    .card-cover {
+
+        height: 220px;
+    }
+
+
+    .card-cover-text strong {
+
+        font-size: 16px;
+    }
+
+
+    .book-info {
+
+        padding: 10px;
+    }
+
+
+    .book-info h4 {
+
+        font-size: 12px;
+    }
+
+
+    .detail-stats {
+
+        flex-wrap: wrap;
+    }
+
+
+    .detail-actions {
+
+        flex-direction: column;
+    }
+
+
+    .hero-buttons {
+
+        flex-direction: column;
+    }
+
+
+    .primary-button,
+    .secondary-button {
+
+        width: 100%;
+    }
+}
